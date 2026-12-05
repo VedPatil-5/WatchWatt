@@ -1,5 +1,20 @@
 # WatchWatt — Smart Energy Management System
 
+WatchWatt combines real-time person detection, ESP32 relay control, and a web dashboard to reduce lighting waste in institutional spaces.
+
+## Live demo
+
+The deployable, self-contained product demo lives in [`demo/`](demo). It uses safe mock data and needs no hardware or cloud credentials.
+
+```powershell
+cd demo
+npm run dev
+```
+
+Open `http://localhost:4173`. Enter any email and any six-digit code to sign in; an email containing `admin` opens the admin panel. For Vercel, import this repository and select `demo` as its Root Directory. Full deployment notes are in the [demo README](demo/README.md).
+
+## Production system
+
 WatchWatt is an end-to-end smart energy management system that autonomously controls artificial lighting based on real-time human presence detection. By fusing computer vision, IoT hardware, and a full-stack web platform, WatchWatt eliminates the single most avoidable source of energy waste in institutional buildings — lights burning in unoccupied spaces.
 
 ---

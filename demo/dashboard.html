@@ -1,0 +1,840 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WatchWatt | User Dashboard</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #f6fbf8;
+    --surface: #ffffff;
+    --surface-soft: #eff8f2;
+    --line: #d9ece1;
+    --text: #142f24;
+    --muted: #648173;
+    --brand: #1db874;
+    --brand-deep: #158b57;
+    --nav: #12261f;
+    --shadow: 0 20px 60px rgba(24, 66, 45, 0.08);
+    --danger: #e55a5a;
+  }
+
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: 'DM Sans', sans-serif;
+    background:
+      radial-gradient(circle at top left, rgba(29, 184, 116, 0.12), transparent 28%),
+      linear-gradient(180deg, #fbfffd 0%, #f2fbf6 100%);
+    color: var(--text);
+  }
+
+  .layout {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 260px minmax(0, 1fr);
+  }
+
+  .sidebar {
+    background: var(--nav);
+    color: #eaf7ef;
+    padding: 24px 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    position: sticky;
+    top: 0;
+    min-height: 100vh;
+  }
+
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-family: 'Manrope', sans-serif;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+  }
+
+  .brand-mark {
+    width: 42px;
+    height: 42px;
+    border-radius: 14px;
+    display: grid;
+    place-items: center;
+    background: linear-gradient(135deg, #22d481, #18a264);
+    color: #fff;
+  }
+
+  .user-card {
+    border-radius: 24px;
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    padding: 16px;
+  }
+
+  .user-card strong {
+    display: block;
+    font-size: 1.05rem;
+  }
+
+  .user-card span {
+    display: block;
+    margin-top: 6px;
+    color: rgba(234, 247, 239, 0.72);
+    font-size: 0.92rem;
+    word-break: break-word;
+  }
+
+  .nav-list {
+    display: grid;
+    gap: 10px;
+  }
+
+  .nav-item {
+    border-radius: 16px;
+    padding: 14px 16px;
+    color: rgba(234, 247, 239, 0.76);
+    border: 1px solid transparent;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+  }
+
+  .nav-item.active,
+  .nav-item:hover {
+    background: rgba(29, 184, 116, 0.16);
+    border-color: rgba(29, 184, 116, 0.16);
+    color: #fff;
+  }
+
+  .logout-btn {
+    margin-top: auto;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    background: transparent;
+    color: #eef8f2;
+    border-radius: 16px;
+    padding: 14px 16px;
+    cursor: pointer;
+  }
+
+  .content {
+    padding: 28px;
+  }
+
+  .header {
+    display: flex;
+    align-items: end;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 24px;
+    flex-wrap: wrap;
+  }
+
+  .header h1 {
+    margin: 0;
+    font-family: 'Manrope', sans-serif;
+    font-size: clamp(2rem, 4vw, 2.8rem);
+    letter-spacing: -0.04em;
+  }
+
+  .header p {
+    margin: 10px 0 0;
+    color: var(--muted);
+    line-height: 1.7;
+  }
+
+  .status-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 14px;
+    border-radius: 999px;
+    font-weight: 700;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    box-shadow: var(--shadow);
+  }
+
+  .status-pill::before {
+    content: '';
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: #a0b2a8;
+  }
+
+  .status-pill.online::before { background: var(--brand); }
+  .status-pill.offline::before { background: var(--danger); }
+
+  .stats-grid,
+  .detail-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 16px;
+  }
+
+  .card {
+    background: rgba(255, 255, 255, 0.9);
+    border: 1px solid rgba(255, 255, 255, 0.75);
+    box-shadow: var(--shadow);
+    border-radius: 28px;
+  }
+
+  .stat-card {
+    padding: 22px;
+  }
+
+  .stat-card span {
+    display: block;
+    color: var(--muted);
+    font-size: 0.9rem;
+  }
+
+  .stat-card strong {
+    display: block;
+    margin-top: 14px;
+    font-family: 'Manrope', sans-serif;
+    font-size: 2rem;
+    letter-spacing: -0.04em;
+  }
+
+  .detail-grid {
+    margin-top: 18px;
+    grid-template-columns: 1fr;
+  }
+
+  .panel {
+    padding: 24px;
+  }
+
+  .panel-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    margin-bottom: 18px;
+    flex-wrap: wrap;
+  }
+
+  .panel-head h2 {
+    margin: 0;
+    font-family: 'Manrope', sans-serif;
+    font-size: 1.35rem;
+    letter-spacing: -0.03em;
+  }
+
+  .panel-head p {
+    margin: 6px 0 0;
+    color: var(--muted);
+  }
+
+  .feed-shell {
+    position: relative;
+    min-height: 560px;
+    border-radius: 24px;
+    background: linear-gradient(180deg, #edf7f1, #f8fcfa);
+    border: 1px solid var(--line);
+    overflow: hidden;
+  }
+
+  #feed {
+    width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: contain;
+    background: #e7f2eb;
+  }
+
+  .feed-overlay {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    text-align: center;
+    padding: 24px;
+    color: var(--muted);
+    background: rgba(246, 251, 248, 0.88);
+  }
+
+  .feed-overlay.hidden { display: none; }
+
+  .scene-shell {
+    position: relative;
+    border-radius: 28px;
+    overflow: hidden;
+    border: 1px solid var(--line);
+    background:
+      radial-gradient(circle at top, rgba(255, 241, 188, 0.24), transparent 34%),
+      linear-gradient(180deg, #eef8f3, #dceee5);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.7);
+  }
+
+  .scene-shell::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(circle at top, rgba(255, 242, 188, 0.14), transparent 30%),
+      linear-gradient(180deg, rgba(255, 255, 255, 0.05), rgba(10, 24, 18, 0.08));
+    z-index: 1;
+    pointer-events: none;
+  }
+
+  .scene-viewport {
+    position: relative;
+    aspect-ratio: 16 / 9;
+    min-height: 420px;
+  }
+
+  #roomSceneFrame {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
+    background: transparent;
+    display: block;
+  }
+
+  .scene-vignette {
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(circle at center, rgba(255, 255, 255, 0) 54%, rgba(12, 24, 19, 0.12) 100%),
+      linear-gradient(180deg, rgba(255, 255, 255, 0.05), rgba(255, 246, 208, 0.04) 46%, rgba(9, 20, 16, 0.12));
+    z-index: 1;
+    pointer-events: none;
+  }
+
+  .scene-badge {
+    position: absolute;
+    left: 18px;
+    top: 18px;
+    z-index: 2;
+    padding: 8px 12px;
+    border-radius: 999px;
+    font-family: 'Manrope', sans-serif;
+    font-size: 0.76rem;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #214337;
+    background: rgba(255, 255, 255, 0.78);
+    border: 1px solid rgba(255, 255, 255, 0.9);
+    backdrop-filter: blur(4px);
+  }
+
+  .scene-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1.55fr) minmax(240px, 0.65fr);
+    gap: 18px;
+    align-items: stretch;
+  }
+
+  .scene-sidebar {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .scene-legend {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 18px;
+    border-radius: 22px;
+    border: 1px solid var(--line);
+    background: #f8fcfa;
+  }
+
+  .scene-legend p {
+    margin: 0;
+    color: var(--muted);
+    line-height: 1.6;
+    font-size: 0.92rem;
+  }
+
+  .scene-actions {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+
+  .scene-action-btn {
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    background: #ffffff;
+    color: var(--text);
+    padding: 10px 14px;
+    font: inherit;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.2s ease;
+  }
+
+  .scene-action-btn:hover {
+    transform: translateY(-1px);
+    box-shadow: var(--shadow-soft);
+  }
+
+  .light-controls {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .activity-wrap {
+    margin-top: 22px;
+  }
+
+  .light-btn {
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 12px 10px;
+    background: #f8fcfa;
+    color: var(--text);
+    cursor: pointer;
+    font: inherit;
+    font-weight: 700;
+    transition: 0.2s ease;
+  }
+
+  .light-btn span {
+    display: block;
+    font-size: 0.78rem;
+    color: var(--muted);
+    font-weight: 500;
+    margin-top: 4px;
+  }
+
+  .light-btn.active {
+    background: linear-gradient(180deg, #fff6cb, #ffe69b);
+    border-color: #f1d37c;
+    box-shadow: 0 10px 24px rgba(255, 221, 127, 0.28);
+  }
+
+  .activity {
+    display: grid;
+    gap: 10px;
+    margin-top: 16px;
+  }
+
+  .activity-item {
+    display: grid;
+    grid-template-columns: 14px 1fr auto;
+    gap: 12px;
+    align-items: start;
+    padding: 14px 16px;
+    border-radius: 20px;
+    background: #f8fcfa;
+    border: 1px solid var(--line);
+  }
+
+  .activity-dot {
+    width: 10px;
+    height: 10px;
+    margin-top: 6px;
+    border-radius: 50%;
+    background: #b8cac1;
+  }
+
+  .activity-dot.good { background: var(--brand); }
+  .activity-dot.warn { background: #f3a93b; }
+  .activity-dot.bad { background: var(--danger); }
+
+  .activity-item p {
+    margin: 0;
+    color: var(--muted);
+    line-height: 1.5;
+  }
+
+  .activity-item time {
+    color: var(--muted);
+    font-size: 0.84rem;
+    white-space: nowrap;
+  }
+
+  .admin-link {
+    display: none;
+  }
+
+  .admin-link.show {
+    display: flex;
+  }
+
+  @media (max-width: 1080px) {
+    .layout {
+      grid-template-columns: 1fr;
+    }
+
+    .sidebar {
+      position: static;
+      min-height: auto;
+    }
+
+    .stats-grid,
+    .detail-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .scene-layout {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  @media (max-width: 720px) {
+    .content {
+      padding: 18px;
+    }
+
+    .light-controls {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .scene-viewport {
+      min-height: 320px;
+    }
+  }
+</style>
+</head>
+<body>
+  <div class="layout">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-mark">⚡</div>
+        <div>WatchWatt</div>
+      </div>
+
+      <div class="user-card">
+        <strong id="userName">Loading...</strong>
+        <span id="userEmail">Checking session</span>
+      </div>
+
+      <nav class="nav-list">
+        <a class="nav-item active" href="/dashboard">📊 Dashboard</a>
+        <a class="nav-item admin-link" id="adminLink" href="/admin">🛡️ Admin panel</a>
+        <a class="nav-item" href="/">🏠 Home page</a>
+      </nav>
+
+      <button class="logout-btn" onclick="logout()">Log out</button>
+    </aside>
+
+    <main class="content">
+      <header class="header">
+        <div>
+          <h1>Power Usage Dashboard</h1>
+          <p>Live detection, current occupancy, and lighting control.</p>
+        </div>
+        <div class="status-pill offline" id="systemPill">System offline</div>
+      </header>
+
+      <section class="stats-grid">
+        <article class="card stat-card">
+          <span>People detected</span>
+          <strong id="peopleCount">0</strong>
+        </article>
+        <article class="card stat-card">
+          <span>Lights active</span>
+          <strong id="lightCount">0</strong>
+        </article>
+        <article class="card stat-card">
+          <span>Last refresh</span>
+          <strong id="lastRefresh">--:--</strong>
+        </article>
+        <article class="card stat-card">
+          <span>User role</span>
+          <strong id="roleLabel">User</strong>
+        </article>
+      </section>
+
+      <section class="detail-grid">
+        <article class="card panel">
+          <div class="panel-head">
+            <div>
+              <h2>Live detection feed</h2>
+              <p>Realtime computer vision stream.</p>
+            </div>
+          </div>
+          <div class="feed-shell">
+            <img id="feed" alt="Detection feed" onload="handleFeedLoad()" onerror="handleFeedError()">
+            <div class="feed-overlay" id="feedOverlay">
+              <div>
+                <strong>Connecting to the detection stream</strong>
+                <p>Make sure the Flask service is available and the stream URL is configured.</p>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="card panel">
+          <div class="panel-head">
+            <div>
+              <h2>3D Render of Classroom</h2>
+              <p>Isometric classroom model with 2 x 4 light grid.</p>
+            </div>
+          </div>
+
+          <div class="scene-layout">
+            <div class="scene-shell">
+              <div class="scene-viewport">
+                <iframe
+                  id="roomSceneFrame"
+                  title="3D classroom lighting simulation"
+                  src="/classroom/index.html?embedded=1"
+                  loading="lazy"
+                ></iframe>
+                <div class="scene-vignette"></div>
+                <div class="scene-badge">3D Simulation</div>
+              </div>
+            </div>
+
+            <div class="scene-sidebar">
+              <div class="scene-legend">
+                <p>Use the numbered controls below, or press keys `1` to `8`, to toggle the matching light fixture.</p>
+                <strong id="manualModeLabel">Auto-sync with live status</strong>
+                <div class="scene-actions">
+                  <button class="scene-action-btn" id="autoModeBtn" type="button" onclick="restoreAutoMode()">Return to auto mode</button>
+                </div>
+              </div>
+
+              <div class="light-controls" id="lightControls"></div>
+            </div>
+          </div>
+
+          <div class="activity-wrap">
+            <div class="panel-head">
+              <div>
+                <h2>Recent activity</h2>
+                <p>Short timeline of important state changes.</p>
+              </div>
+            </div>
+
+            <div class="activity" id="activityList"></div>
+          </div>
+        </article>
+      </section>
+    </main>
+  </div>
+
+<script>
+  const LIGHTS = Array.from({ length: 8 }, (_, index) => ({
+    id: `light-${index + 1}`,
+    label: `Light ${index + 1}`,
+    number: index + 1,
+  }));
+
+  const roomSceneFrame = document.getElementById('roomSceneFrame');
+  const lightControls = document.getElementById('lightControls');
+  const activityList = document.getElementById('activityList');
+  const lightCountElement = document.getElementById('lightCount');
+  const manualModeLabel = document.getElementById('manualModeLabel');
+  const autoModeBtn = document.getElementById('autoModeBtn');
+  let previousPeople = null;
+  let previousOnline = null;
+  let manualOverride = false;
+  let controlRequestInFlight = false;
+  let lightStates = LIGHTS.map((_, index) => index === 0);
+
+  LIGHTS.forEach((light, index) => {
+    const control = document.createElement('button');
+    control.type = 'button';
+    control.className = 'light-btn';
+    control.id = `${light.id}-btn`;
+    control.innerHTML = `${light.number}<span>${light.label}</span>`;
+    control.addEventListener('click', () => toggleLight(index));
+    lightControls.appendChild(control);
+  });
+
+  function addActivity(message, tone = 'good') {
+    const item = document.createElement('div');
+    item.className = 'activity-item';
+    item.innerHTML = `
+      <span class="activity-dot ${tone}"></span>
+      <p>${message}</p>
+      <time>${new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}</time>
+    `;
+    activityList.prepend(item);
+    if (activityList.children.length > 6) activityList.lastElementChild.remove();
+  }
+
+  addActivity('Dashboard loaded', 'good');
+
+  function syncEmbeddedClassroom() {
+    if (!roomSceneFrame || !roomSceneFrame.contentWindow) return;
+    lightStates.forEach((isOn, index) => {
+      roomSceneFrame.contentWindow.postMessage({
+        type: 'classroom:setLightState',
+        index,
+        on: isOn,
+      }, '*');
+    });
+  }
+
+  function renderLightState() {
+    lightStates.forEach((isOn, index) => {
+      document.getElementById(`light-${index + 1}-btn`).classList.toggle('active', isOn);
+      document.getElementById(`light-${index + 1}-btn`).disabled = controlRequestInFlight;
+    });
+
+    lightCountElement.textContent = String(lightStates.filter(Boolean).length);
+    manualModeLabel.textContent = manualOverride ? 'Manual scene control enabled' : 'Auto-sync with live status';
+    autoModeBtn.disabled = controlRequestInFlight || !manualOverride;
+    syncEmbeddedClassroom();
+  }
+
+  function applyStatusState(data) {
+    if (Array.isArray(data.light_states) && data.light_states.length) {
+      lightStates = LIGHTS.map((_, index) => Boolean(data.light_states[index]));
+    } else {
+      const count = Math.max(0, Math.min(LIGHTS.length, Number(data.lights_on || data.lights) || 0));
+      lightStates = LIGHTS.map((_, index) => index < count);
+    }
+    manualOverride = data.mode === 'manual';
+    renderLightState();
+  }
+
+  async function toggleLight(index) {
+    const nextValue = !lightStates[index];
+    controlRequestInFlight = true;
+    manualOverride = true;
+    lightStates[index] = nextValue;
+    renderLightState();
+
+    try {
+      const response = await fetch(`/api/system/lights/${index}`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ on: nextValue }),
+      });
+      const data = await response.json();
+      if (!response.ok) throw new Error(data.error || 'Failed to control light');
+      applyStatusState(data);
+      addActivity(`${LIGHTS[index].label} turned ${nextValue ? 'on' : 'off'} remotely`, nextValue ? 'good' : 'warn');
+    } catch (error) {
+      lightStates[index] = !nextValue;
+      addActivity(error.message, 'bad');
+      renderLightState();
+    } finally {
+      controlRequestInFlight = false;
+      renderLightState();
+    }
+  }
+
+  async function restoreAutoMode() {
+    controlRequestInFlight = true;
+    renderLightState();
+    try {
+      const response = await fetch('/api/system/lights/auto', { method: 'POST' });
+      const data = await response.json();
+      if (!response.ok) throw new Error(data.error || 'Failed to restore auto mode');
+      applyStatusState(data);
+      addActivity('Returned lighting control to YOLO auto mode', 'good');
+    } catch (error) {
+      addActivity(error.message, 'bad');
+    } finally {
+      controlRequestInFlight = false;
+      renderLightState();
+    }
+  }
+
+  document.addEventListener('keydown', (event) => {
+    if (event.repeat) return;
+    const pressed = Number(event.key);
+    if (pressed >= 1 && pressed <= 8) {
+      toggleLight(pressed - 1);
+    }
+  });
+
+  async function init() {
+    try {
+      const response = await fetch('/api/auth/me');
+      if (!response.ok) {
+        window.location.href = '/';
+        return;
+      }
+
+      const data = await response.json();
+      document.getElementById('userName').textContent = data.name;
+      document.getElementById('userEmail').textContent = data.email;
+      document.getElementById('roleLabel').textContent = data.role === 'admin' ? 'Admin' : 'User';
+      if (data.role === 'admin') {
+        document.getElementById('adminLink').classList.add('show');
+      }
+    } catch {
+      window.location.href = '/';
+    }
+  }
+
+  async function logout() {
+    await fetch('/api/auth/logout', { method: 'POST' });
+    window.location.href = '/';
+  }
+
+  const feed = document.getElementById('feed');
+  function connectFeed() {
+    feed.src = `/api/stream/detection?ts=${Date.now()}`;
+  }
+
+  function handleFeedLoad() {
+    document.getElementById('feedOverlay').classList.add('hidden');
+  }
+
+  function handleFeedError() {
+    document.getElementById('feedOverlay').classList.remove('hidden');
+    setTimeout(connectFeed, 5000);
+  }
+
+  async function pollStatus() {
+    try {
+      const response = await fetch('/api/system/status');
+      if (!response.ok) return;
+
+      const data = await response.json();
+      const people = Number(data.people || 0);
+      const online = Boolean(data.online);
+
+      document.getElementById('peopleCount').textContent = String(people);
+      document.getElementById('lastRefresh').textContent = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+
+      const pill = document.getElementById('systemPill');
+      pill.textContent = online ? 'System online' : 'System offline';
+      pill.classList.toggle('online', online);
+      pill.classList.toggle('offline', !online);
+
+      if (previousOnline !== null && previousOnline !== online) {
+        addActivity(online ? 'Detection system came online' : 'Detection system went offline', online ? 'good' : 'bad');
+      }
+
+      if (previousPeople !== null && previousPeople !== people) {
+        if (people > previousPeople) addActivity(`${people} people currently detected`, 'good');
+        if (people < previousPeople) addActivity(`Occupancy dropped to ${people}`, 'warn');
+      }
+
+      previousOnline = online;
+      previousPeople = people;
+      applyStatusState(data);
+    } catch {
+      document.getElementById('systemPill').textContent = 'System offline';
+      document.getElementById('systemPill').classList.remove('online');
+      document.getElementById('systemPill').classList.add('offline');
+    }
+  }
+
+  init().then(() => {
+    roomSceneFrame?.addEventListener('load', () => {
+      syncEmbeddedClassroom();
+    });
+    renderLightState();
+    connectFeed();
+    pollStatus();
+    setInterval(pollStatus, 4000);
+  });
+</script>
+</body>
+</html>

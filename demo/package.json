@@ -1,0 +1,13 @@
+{
+  "name": "watchwatt-demo",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Self-contained WatchWatt product demo for Vercel",
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "dev": "node server.js",
+    "start": "node server.js"
+  }
+}
