@@ -63,7 +63,7 @@ logging.basicConfig(
         logging.FileHandler("detection_log.txt", mode="a", encoding="utf-8"),
     ],
 )
-log = logging.getLogger("SmartVision")
+log = logging.getLogger("WatchWatt")
 
 app = Flask(__name__)
 CORS(app)
@@ -870,7 +870,7 @@ class FPSTracker:
 # ──────────────────────────────────────────────────────────────
 def main() -> None:
     global latest_frame_jpeg
-    log.info("SmartVision v4.3 — Numpad Per-Pin Toggle — starting up")
+    log.info("WatchWatt detection service starting")
     log.info("*** ACTIVE LOW mode — HW-281 relay: LOW = ON, HIGH = OFF ***")
     log.info(f"Width thresholds : {CFG.width_thresholds} → zones: {CFG.zone_labels}")
     log.info(f"on_delay={CFG.on_delay}s  off_delay={CFG.off_delay}s  "
@@ -950,7 +950,7 @@ def main() -> None:
         if success:
             latest_frame_jpeg = buffer.tobytes()
 
-        cv2.imshow("SmartVision v4.3", frame)
+        cv2.imshow("WatchWatt", frame)
 
         key = cv2.waitKey(1) & 0xFF
 

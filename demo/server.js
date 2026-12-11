@@ -50,6 +50,9 @@ const logs = [
 
 let lightStates = [true, true, true, false, true, true, false, false];
 let manualMode = false;
+const DEMO_USERNAME = 'demo';
+const DEMO_PASSWORD = 'demo123';
+const DEMO_SESSION = 'watchwatt_demo_session=active';
 
 function sendJson(res, status, data) {
   const body = JSON.stringify(data);
@@ -114,11 +117,16 @@ function statusPayload() {
 
 async function handleApi(req, res, pathname) {
   if (pathname === '/api/auth/me') {
-    sendJson(res, 200, { name: 'Veds P.', email: 'admin@watchwatt.demo', role: 'admin', active: true, approved: true });
+    if (!String(req.headers.cookie || '').includes(DEMO_SESSION)) {
+      sendJson(res, 401, { error: 'Not authenticated' });
+      return;
+    }
+    sendJson(res, 200, { name: 'Demo User', email: 'demo@watchwatt.local', role: 'user', active: true, approved: true });
     return;
   }
 
   if (pathname === '/api/auth/logout') {
+    res.setHeader('Set-Cookie', 'watchwatt_demo_session=; Path=/; Max-Age=0; SameSite=Lax');
     sendJson(res, 200, { message: 'Logged out' });
     return;
   }
@@ -136,15 +144,13 @@ async function handleApi(req, res, pathname) {
   }
 
   if (pathname === '/api/auth/login') {
-    await readBody(req);
-    sendJson(res, 200, { message: 'Demo mode: login code sent. Use any 6 digits.' });
-    return;
-  }
-
-  if (pathname === '/api/auth/verify-login') {
     const body = await readBody(req);
-    const role = String(body.email || '').includes('admin') ? 'admin' : 'user';
-    sendJson(res, 200, { message: 'Logged in', role, name: role === 'admin' ? 'Veds P.' : 'Demo User' });
+    if (body.username !== DEMO_USERNAME || body.password !== DEMO_PASSWORD) {
+      sendJson(res, 401, { error: 'Incorrect username or password.' });
+      return;
+    }
+    res.setHeader('Set-Cookie', `${DEMO_SESSION}; Path=/; HttpOnly; SameSite=Lax; Max-Age=28800`);
+    sendJson(res, 200, { message: 'Logged in', role: 'user', name: 'Demo User' });
     return;
   }
 
@@ -198,8 +204,7 @@ async function handleApi(req, res, pathname) {
   }
 
   if (pathname === '/api/stream/detection') {
-    res.writeHead(302, { location: '/landing/classroom-render.png' });
-    res.end();
+    sendJson(res, 503, { error: 'Camera feed not connected' });
     return;
   }
 

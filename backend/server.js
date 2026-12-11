@@ -21,6 +21,8 @@ const path = require('path');
 
 const app = express();
 const PORT = process.env.PORT || 3000;
+const DEMO_USERNAME = 'demo';
+const DEMO_PASSWORD = 'demo123';
 
 // Railway sits behind a proxy, and express-rate-limit needs this to see client IPs safely.
 app.set('trust proxy', 1);
@@ -328,6 +330,18 @@ app.post('/api/auth/verify-register', loginLimiter, async (req, res) => {
 
 app.post('/api/auth/login', otpLimiter, async (req, res) => {
   try {
+    const username = String(req.body.username || '').trim();
+    const password = String(req.body.password || '');
+    if (username || password) {
+      if (username !== DEMO_USERNAME || password !== DEMO_PASSWORD) {
+        return res.status(401).json({ error: 'Incorrect username or password.' });
+      }
+      req.session.userId = 'demo';
+      req.session.email = 'demo@watchwatt.local';
+      req.session.name = 'Demo User';
+      req.session.role = 'user';
+      return res.json({ message: 'Logged in', role: 'user', name: 'Demo User' });
+    }
     const email = normalizeEmail(req.body.email);
 
     if (!email) return res.status(400).json({ error: 'Email required' });
@@ -393,12 +407,16 @@ app.post('/api/auth/verify-login', loginLimiter, async (req, res) => {
 });
 
 app.post('/api/auth/logout', requireAuth, async (req, res) => {
+  if (req.session.userId === 'demo') return req.session.destroy(() => res.json({ message: 'Logged out' }));
   await User.findByIdAndUpdate(req.session.userId, { active: false });
   await Log.create({ email: req.session.email, name: req.session.name, action: 'LOGOUT', ip: req.ip });
   req.session.destroy(() => res.json({ message: 'Logged out' }));
 });
 
 app.get('/api/auth/me', requireAuth, async (req, res) => {
+  if (req.session.userId === 'demo') {
+    return res.json({ name: 'Demo User', email: 'demo@watchwatt.local', role: 'user', active: true, approved: true });
+  }
   const user = await User.findById(req.session.userId).select('-__v');
   if (!user) return res.status(404).json({ error: 'User not found' });
   res.json({

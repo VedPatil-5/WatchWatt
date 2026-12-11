@@ -1,4 +1,4 @@
-# SmartVision — Complete Setup & Deployment Guide
+# WatchWatt — Setup & Deployment Guide
 
 ## Folder Structure
 ```
@@ -42,7 +42,7 @@ Install these before anything else:
 5. Click **Connect** → **Connect your application**
 6. Copy the connection string. It looks like:
    ```
-   mongodb+srv://myuser:mypassword@cluster0.abc12.mongodb.net/smartvision?retryWrites=true&w=majority
+   mongodb+srv://myuser:mypassword@cluster0.abc12.mongodb.net/watchwatt?retryWrites=true&w=majority
    ```
    Replace `<password>` with your actual password.
 
@@ -53,7 +53,7 @@ Install these before anything else:
 Inside `smart-energy-system/` create a file named exactly `.env` (no extension):
 
 ```env
-MONGO_URI=mongodb+srv://youruser:yourpass@cluster.mongodb.net/smartvision?retryWrites=true&w=majority
+MONGO_URI=mongodb+srv://youruser:yourpass@cluster.mongodb.net/watchwatt?retryWrites=true&w=majority
 SESSION_SECRET=paste_a_long_random_string_here
 WHATSAPP_TOKEN=your_whatsapp_token
 WHATSAPP_PHONE_ID=your_phone_number_id
@@ -188,7 +188,7 @@ Now open http://localhost:3000 in your browser.
 1. Go to https://railway.app and sign up
 2. Click **New Project** → **Deploy from GitHub** (push your code to GitHub first)
 3. Add all your `.env` variables in Railway's **Variables** tab
-4. Railway gives you a public URL like `https://smartvision-production.up.railway.app`
+4. Railway gives you a public URL like `https://watchwatt-production.up.railway.app`
 5. Update `FRONTEND_URL` in Railway variables to your Railway URL
 
 ### Option B — LocaltoNet (Recommended for this project)
@@ -254,7 +254,7 @@ Restart both servers after changing `.env`.
 ### Camera not showing
 - Make sure Flask server (`stream_server.py`) is running
 - Check terminal 2 for errors — camera might be at index 1 instead of 0, edit `CAMERA_INDEX = 1` in `stream_server.py`
-- If no camera is found, a "Camera Offline" placeholder is shown
+- If no camera is connected, the dashboard shows “Camera feed not connected”.
 
 ### OTP not arriving on WhatsApp
 - In dev/test mode, OTP prints in Terminal 1 — use that

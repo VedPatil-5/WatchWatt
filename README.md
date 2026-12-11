@@ -4,14 +4,14 @@ WatchWatt combines real-time person detection, ESP32 relay control, and a web da
 
 ## Live demo
 
-The deployable, self-contained product demo lives in [`demo/`](demo). It uses safe mock data and needs no hardware or cloud credentials.
+The deployable, self-contained product demo lives in [`demo/`](demo). It needs no hardware or cloud credentials.
 
 ```powershell
 cd demo
 npm run dev
 ```
 
-Open `http://localhost:4173`. Enter any email and any six-digit code to sign in; an email containing `admin` opens the admin panel. For Vercel, import this repository and select `demo` as its Root Directory. Full deployment notes are in the [demo README](demo/README.md).
+Open `http://localhost:4173` and sign in with `demo` / `demo123`. For Vercel, import this repository and select `demo` as its Root Directory. Full deployment notes are in the [demo README](demo/README.md).
 
 ## Production system
 
@@ -59,7 +59,7 @@ WatchWatt follows a layered, event-driven architecture connecting perception, de
 |---|---|---|
 | **Perception** | Camera Feed | OpenCV VideoCapture (640×480) |
 | **Intelligence** | Detection Engine | YOLOv8n (Ultralytics) |
-| **Decision** | Zone Classifier | SmartVision v4.2 (Python) |
+| **Decision** | Zone Classifier | WatchWatt detection service (Python) |
 | **Communication** | Serial Link | PySerial @ 115,200 baud UART |
 | **Actuation** | Relay Controller | ESP32 + HW-281 8-Channel Relay |
 | **Monitoring** | Web Dashboard | Flask + MongoDB · Railway Deployment |
@@ -116,10 +116,10 @@ The demonstration unit replicates a real classroom environment with **8 individu
 
 ## Software Architecture
 
-The core application (`SmartVision v4.2`) is a ~790-line Python module implementing a real-time perception-actuation loop, architected with clean separation of concerns across five functional domains:
+The core application is a Python module implementing a real-time perception-actuation loop across five functional domains:
 
 ```
-smartvision/
+watchwatt/
 ├── Config           # Centralised typed configuration (zero magic numbers)
 ├── ESP32Serial      # Serial communication, port auto-detection, ACK/NACK parsing
 ├── Detection Engine # YOLOv8n inference, confidence filtering, typed Detection objects
@@ -273,12 +273,12 @@ class Config:
 
 ### ESP32 Firmware
 
-Flash the `SmartVision ESP32 Relay Firmware` Arduino sketch to your ESP32. The firmware auto-initialises all relay pins to the safe OFF state (`HIGH`) on boot.
+Flash the WatchWatt ESP32 relay firmware to your ESP32. The firmware initializes all relay pins to the safe OFF state (`HIGH`) on boot.
 
 ### Run
 
 ```bash
-python smartvision.py
+python stream_server.py
 ```
 
 The system will auto-detect your ESP32's serial port, load the YOLOv8n model, open the camera feed, and begin autonomous zone-level lighting control.

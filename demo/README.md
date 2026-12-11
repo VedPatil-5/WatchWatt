@@ -1,6 +1,6 @@
 # WatchWatt Demo
 
-This folder is a self-contained product demo. It serves the WatchWatt views with mock API responses, so it does not need Railway, LocaltoNet, MongoDB, Gmail OTP, or the Flask detection server.
+This folder is a self-contained WatchWatt demo. It does not require Railway, MongoDB, Gmail, or the detection service.
 
 ## Run
 
@@ -24,28 +24,27 @@ http://localhost:4173/admin
 
 ## Demo Login
 
-On the landing page, enter any email and any 6-digit OTP.
-
-Use an email containing `admin`, such as:
+Use the displayed credentials:
 
 ```text
-admin@watchwatt.demo
+Username: demo
+Password: demo123
 ```
 
-That redirects to the admin panel. Any other email redirects to the user dashboard.
+Successful sign-in opens the user dashboard. The session persists through refreshes until you log out.
 
-## What Is Mocked
+## Demo behavior
 
-- Login/register OTP calls
-- Current user session
+- Username and password sign-in
+- Persistent user session
 - Dashboard system status
 - Light toggle controls
 - Admin users, stats, and logs
-- Detection stream placeholder image
+- Camera feed unavailable state
 
 ## Deploy to Vercel
 
-The included `vercel.json` routes the landing page, dashboard, admin view, assets, and mock API through one serverless function. In Vercel, import this Git repository and set **Root Directory** to `demo`. No environment variables or build command are required.
+The included `vercel.json` routes the landing page, dashboard, admin view, assets, and API through one serverless function. In Vercel, import this Git repository and set **Root Directory** to `demo`. No environment variables or build command are required.
 
 Or deploy from this directory after signing in to the Vercel CLI:
 
