@@ -145,10 +145,21 @@ async function handleApi(req, res, pathname) {
 
   if (pathname === '/api/auth/login') {
     const body = await readBody(req);
+    if (!body.username && !body.password) {
+      sendJson(res, 200, { message: 'Enter any six-digit code to continue.' });
+      return;
+    }
     if (body.username !== DEMO_USERNAME || body.password !== DEMO_PASSWORD) {
       sendJson(res, 401, { error: 'Incorrect username or password.' });
       return;
     }
+    res.setHeader('Set-Cookie', `${DEMO_SESSION}; Path=/; HttpOnly; SameSite=Lax; Max-Age=28800`);
+    sendJson(res, 200, { message: 'Logged in', role: 'user', name: 'Demo User' });
+    return;
+  }
+
+  if (pathname === '/api/auth/verify-login') {
+    await readBody(req);
     res.setHeader('Set-Cookie', `${DEMO_SESSION}; Path=/; HttpOnly; SameSite=Lax; Max-Age=28800`);
     sendJson(res, 200, { message: 'Logged in', role: 'user', name: 'Demo User' });
     return;
