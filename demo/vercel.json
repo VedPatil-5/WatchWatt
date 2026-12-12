@@ -3,13 +3,14 @@
   "framework": null,
   "functions": {
     "api/index.js": {
-      "includeFiles": "{index.html,dashboard.html,admin.html,server.js,public/**}"
+      "includeFiles": "{index.html,dashboard.html,admin.html,terms.html,server.js,public/**}"
     }
   },
   "rewrites": [
     { "source": "/", "destination": "/api/index.js" },
     { "source": "/dashboard", "destination": "/api/index.js" },
     { "source": "/admin", "destination": "/api/index.js" },
+    { "source": "/terms.html", "destination": "/api/index.js" },
     { "source": "/api/:path*", "destination": "/api/index.js" },
     { "source": "/landing/:path*", "destination": "/api/index.js" },
     { "source": "/classroom/:path*", "destination": "/api/index.js" }

@@ -35,11 +35,11 @@ const camera = new THREE.PerspectiveCamera(
   0.1,
   200
 );
-camera.position.set(13.5, 12.6, 17.2);
+camera.position.set(-1.1, 9, 19);
 
 const controls = new OrbitControls(camera, renderer.domElement);
 controls.enableDamping = true;
-controls.target.set(-1.15, 2.8, -0.15);
+controls.target.set(-1.1, 2.5, 0);
 controls.minDistance = 10;
 controls.maxDistance = 40;
 controls.maxPolarAngle = Math.PI * 0.48;
@@ -934,21 +934,7 @@ sun.shadow.camera.top = 16;
 sun.shadow.camera.bottom = -16;
 scene.add(sun);
 
-const outerBase = box(14.7, 0.18, 12.8, new THREE.MeshStandardMaterial({
-  color: 0xd7dce0,
-  roughness: 0.92,
-}));
-outerBase.position.set(-1.1, -0.27, 0);
-scene.add(outerBase);
-
-const outerEdge = box(15.2, 0.08, 13.4, new THREE.MeshStandardMaterial({
-  color: 0x9aa4ad,
-  roughness: 0.86,
-}));
-outerEdge.position.set(-1.1, -0.4, 0);
-scene.add(outerEdge);
-
-room.rotation.y = -0.4;
+room.rotation.y = 0;
 room.position.y = 0.28;
 
 function createLightButtons() {

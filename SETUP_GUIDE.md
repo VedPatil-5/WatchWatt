@@ -40,11 +40,7 @@ Install these before anything else:
 3. In **Database Access** → Add a new database user (username + strong password)
 4. In **Network Access** → Add `0.0.0.0/0` (allow all IPs for now)
 5. Click **Connect** → **Connect your application**
-6. Copy the connection string. It looks like:
-   ```
-   mongodb+srv://myuser:mypassword@cluster0.abc12.mongodb.net/watchwatt?retryWrites=true&w=majority
-   ```
-   Replace `<password>` with your actual password.
+6. Copy the connection string from Atlas. Keep it private and store it only in your local `.env` file.
 
 ---
 
@@ -53,7 +49,7 @@ Install these before anything else:
 Inside `smart-energy-system/` create a file named exactly `.env` (no extension):
 
 ```env
-MONGO_URI=mongodb+srv://youruser:yourpass@cluster.mongodb.net/watchwatt?retryWrites=true&w=majority
+MONGO_URI=<YOUR_MONGODB_ATLAS_CONNECTION_STRING>
 SESSION_SECRET=paste_a_long_random_string_here
 WHATSAPP_TOKEN=your_whatsapp_token
 WHATSAPP_PHONE_ID=your_phone_number_id

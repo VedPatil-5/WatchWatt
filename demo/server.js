@@ -80,6 +80,7 @@ function serveFile(res, filePath) {
       '.jpeg': 'image/jpeg',
       '.jpg': 'image/jpeg',
       '.png': 'image/png',
+      '.svg': 'image/svg+xml',
       '.mp4': 'video/mp4',
     };
 
@@ -139,7 +140,8 @@ async function handleApi(req, res, pathname) {
 
   if (pathname === '/api/auth/verify-register') {
     await readBody(req);
-    sendJson(res, 200, { message: 'Demo mode: account request created and awaiting admin approval.' });
+    res.setHeader('Set-Cookie', `${DEMO_SESSION}; Path=/; HttpOnly; SameSite=Lax; Max-Age=28800`);
+    sendJson(res, 200, { message: 'Email verified. Welcome to WatchWatt.', role: 'user', name: 'New User' });
     return;
   }
 
@@ -243,6 +245,11 @@ async function requestHandler(req, res) {
 
   if (pathname === '/admin' || pathname === '/admin.html') {
     serveFile(res, path.join(ROOT, 'admin.html'));
+    return;
+  }
+
+  if (pathname === '/terms.html') {
+    serveFile(res, path.join(ROOT, 'terms.html'));
     return;
   }
 
