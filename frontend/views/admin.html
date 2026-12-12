@@ -398,6 +398,20 @@
       grid-template-columns: 1fr;
     }
   }
+
+  @media (max-width: 480px) {
+    body { font-size: 16px; }
+    .sidebar, .content { padding: 14px; }
+    .nav-item, .logout-btn, .action-btn { min-height: 44px; }
+    .panel-head { align-items: stretch; }
+    .search { width: 100%; min-width: 0; min-height: 44px; }
+    .toast { right: 14px; left: 14px; min-width: 0; max-width: none; }
+    .table-wrap { -webkit-overflow-scrolling: touch; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+  }
 </style>
 </head>
 <body>

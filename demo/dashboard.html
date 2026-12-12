@@ -503,6 +503,22 @@
       min-height: 320px;
     }
   }
+
+  @media (max-width: 480px) {
+    body { font-size: 16px; }
+    .sidebar, .content { padding: 14px; }
+    .sidebar { gap: 14px; }
+    .nav-item, .logout-btn, .scene-action-btn { min-height: 44px; }
+    .content-head { gap: 12px; }
+    .stats-grid, .light-controls { grid-template-columns: 1fr; }
+    .scene-viewport { min-height: 240px; aspect-ratio: 1 / 1; }
+    .feed-shell { min-height: 200px; }
+    .scene-badge { top: 12px; left: 12px; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+  }
 </style>
 </head>
 <body>
